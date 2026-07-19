@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بازی کسرها - سیده فاطمه طاهری</title>
+    <style>
+        @import url('https://v1.fontapi.ir/css/Vazir');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazir', sans-serif;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f0f8ff;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* --- Start Screen --- */
+        #start-screen {
+            background-image: url('https://gapgpt.cloud/server_files/e4be81c0-3d01-49e6-a3a7-71073b1dbe7b.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .menu-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            border: 4px dashed #ff6b6b;
+            max-width: 90%;
+            width: 450px;
+        }
+
+        .menu-box h1 {
+            color: #4a4e69;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .designer-name {
+            color: #e63946;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 20px;
+            background: #f1faee;
+            padding: 5px 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .input-group {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #a8dadc;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #457b9d;
+        }
+
+        #p1-name { border-color: #4caf50; }
+        #p2-name { border-color: #ff9800; }
+
+        button.start-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            box-shadow: 0 5px 0 #388e3c;
+            transition: 0.1s;
+        }
+        
+        button.start-btn:active {
+            transform: translateY(5px);
+            box-shadow: none;
+        }
+
+        /* --- Game Screen --- */
+        #game-screen {
+            background-image: url('https://gapgpt.cloud/server_files/93ef0cb2-193b-42c4-8df9-f6d396525892.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .player-area {
+            position: absolute;
+            width: 100%;
+            height: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        #player2-area {
+            top: 0;
+            transform: rotate(180deg);
+            border-bottom: 4px solid rgba(255, 255, 255, 0.5);
+        }
+
+        #player1-area {
+            bottom: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #1d3557;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .question-box {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            text-align: center;
+            width: 90%;
+        }
+
+        .question-box h3 {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .fraction-visual {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .fraction-part {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #457b9d;
+            border-radius: 5px;
+        }
+
+        .fraction-part.filled {
+            background-color: #e63946;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+            width: 90%;
+            justify-content: center;
+        }
+
+        .option-btn {
+            flex: 1;
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 5px 0 #1d3557;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .option-btn:active {
+            transform: translateY(5px);
+            box-shadow: none;
+        }
+
+        /* --- Horizontal Fraction Style --- */
+        .math-fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .math-fraction .num {
+            border-bottom: 3px solid white; /* خط کسر */
+            padding: 0 10px 2px 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .math-fraction .den {
+            padding: 2px 10px 0 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* --- End Screen --- */
+        #end-screen {
+            background-color: #f1faee;
+        }
+        .winner-text {
+            font-size: 32px;
+            color: #e63946;
+            margin-bottom: 20px;
+        }
+        .score-board {
+            font-size: 24px;
+            margin-bottom: 30px;
+            line-height: 2;
+        }
+
+        .overlay {
+            position: absolute;
+            top:0; left:0; right:0; bottom:0;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            font-size: 30px;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop src="https://s6.uupload.ir/filelink/k04G6x3EpqIx_cb6143412d/pat_o_mat_1_(128)_tqjy.mp3"></audio>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <div class="menu-box">
+            <h1>مسابقه بزرگ کسرها</h1>
+            <div class="designer-name">طراح: سیده فاطمه طاهری</div>
+            
+            <div class="input-group">
+                <label for="p1-name">نام بازیکن اول (قرارگیری در پایین)</label>
+                <input type="text" id="p1-name" placeholder="مثال: علی" value="">
+            </div>
+
+            <div class="input-group">
+                <label for="p2-name">نام بازیکن دوم (قرارگیری در بالا)</label>
+                <input type="text" id="p2-name" placeholder="مثال: رضا" value="">
+            </div>
+            
+            <button class="start-btn" onclick="startGame()">شروع بازی</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="overlay" id="stage-overlay">
+            <span style="font-size: 40px; margin-bottom: 15px;">🏆</span>
+            مرحله دوم:<br>کسرهای مساوی
+        </div>
+        
+        <!-- Player 2 (Top - Rotated) -->
+        <div id="player2-area" class="player-area">
+            <div class="header">
+                <span id="p2-display-name">بازیکن ۲</span>
+                <span>امتیاز: <span id="p2-score">۰</span></span>
+            </div>
+            <div class="question-box" id="p2-question"></div>
+            <div class="options" id="p2-options"></div>
+        </div>
+
+        <!-- Player 1 (Bottom) -->
+        <div id="player1-area" class="player-area">
+            <div class="header">
+                <span id="p1-display-name">بازیکن ۱</span>
+                <span>امتیاز: <span id="p1-score">۰</span></span>
+            </div>
+            <div class="question-box" id="p1-question"></div>
+            <div class="options" id="p1-options"></div>
+        </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="end-screen" class="screen">
+        <div class="menu-box">
+            <h1 class="winner-text" id="winner-text">پایان بازی!</h1>
+            <div class="score-board">
+                <div id="final-p1-score"></div>
+                <div id="final-p2-score"></div>
+            </div>
+            <button class="start-btn" onclick="location.reload()">بازی دوباره</button>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let p1Name = "";
+        let p2Name = "";
+        let p1Score = 0;
+        let p2Score = 0;
+        let currentStage = 1; 
+        let currentQuestionIndex = 0;
+        let isQuestionActive = false;
+
+        // Convert English numbers to Persian for display
+        const toFaNum = n => n.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+        // Questions Data
+        const stage1Questions = [
+            { num: 1, den: 4, options: ['1/4', '2/4', '3/4'], answer: '1/4', text: 'چه کسری رنگ شده است؟' },
+            { num: 3, den: 5, options: ['2/5', '3/5', '4/5'], answer: '3/5', text: 'چه کسری رنگ شده است؟' },
+            { num: 2, den: 6, options: ['2/6', '4/6', '1/6'], answer: '2/6', text: 'چه کسری رنگ شده است؟' },
+            { num: 1, den: 2, options: ['1/2', '1/3', '2/3'], answer: '1/2', text: 'چه کسری رنگ شده است؟' }
+        ];
+
+        const stage2Questions = [
+            { text: 'کدام کسر با ۱/۲ مساوی است؟', options: ['2/4', '1/3', '3/5'], answer: '2/4' },
+            { text: 'کدام کسر با ۲/۳ مساوی است؟', options: ['4/6', '1/2', '3/4'], answer: '4/6' },
+            { text: 'کدام کسر با ۱/۴ مساوی است؟', options: ['2/8', '2/4', '3/4'], answer: '2/8' },
+            { text: 'کدام کسر با ۳/۴ مساوی است؟', options: ['6/8', '1/2', '4/5'], answer: '6/8' }
+        ];
+
+        let gameQuestions = [...stage1Questions, ...stage2Questions];
+
+        function startGame() {
+            // پخش موسیقی
+            const bgMusic = document.getElementById('bg-music');
+            bgMusic.volume = 0.5; // تنظیم بلندی صدا روی ۵۰ درصد
+            bgMusic.play();
+
+            p1Name = document.getElementById('p1-name').value.trim() || 'بازیکن ۱';
+            p2Name = document.getElementById('p2-name').value.trim() || 'بازیکن ۲';
+
+            document.getElementById('p1-display-name').innerText = p1Name;
+            document.getElementById('p2-display-name').innerText = p2Name;
+
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('game-screen').classList.add('active');
+
+            loadQuestion();
+        }
+
+        function createVisualFraction(num, den) {
+            let html = '<div class="fraction-visual">';
+            for(let i=0; i<den; i++) {
+                html += `<div class="fraction-part ${i < num ? 'filled' : ''}"></div>`;
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function loadQuestion() {
+            isQuestionActive = true;
+            
+            if (currentQuestionIndex >= gameQuestions.length) {
+                endGame();
+                return;
+            }
+
+            if (currentQuestionIndex === stage1Questions.length && currentStage === 1) {
+                currentStage = 2;
+                let overlay = document.getElementById('stage-overlay');
+                overlay.style.display = 'flex';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    renderCurrentQuestion();
+                }, 2500);
+                return;
+            }
+
+            renderCurrentQuestion();
+        }
+
+        // تبدیل متن 1/4 به ساختار HTML خط کسری افقی
+        function formatFractionHTML(str) {
+            let parts = str.split('/');
+            return `
+                <div class="math-fraction">
+                    <div class="num">${toFaNum(parts[0])}</div>
+                    <div class="den">${toFaNum(parts[1])}</div>
+                </div>
+            `;
+        }
+
+        function renderCurrentQuestion() {
+            let q = gameQuestions[currentQuestionIndex];
+            
+            let qHTML = `<h3>${q.text}</h3>`;
+            if (currentStage === 1) {
+                qHTML += createVisualFraction(q.num, q.den);
+            }
+
+            let shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+
+            let optionsHTML = shuffledOptions.map(opt => 
+                `<button class="option-btn" onclick="checkAnswer(this, '${opt}', '${q.answer}')">${formatFractionHTML(opt)}</button>`
+            ).join('');
+
+            document.getElementById('p1-question').innerHTML = qHTML;
+            document.getElementById('p1-options').innerHTML = optionsHTML;
+
+            document.getElementById('p2-question').innerHTML = qHTML;
+            document.getElementById('p2-options').innerHTML = optionsHTML;
+        }
+
+        function checkAnswer(btnElement, selected, correct) {
+            if (!isQuestionActive) return;
+            
+            let isPlayer1 = btnElement.closest('#player1-area') !== null;
+            
+            if (selected === correct) {
+                isQuestionActive = false; 
+                btnElement.style.backgroundColor = '#2a9d8f'; 
+                
+                if (isPlayer1) {
+                    p1Score += 5;
+                    document.getElementById('p1-score').innerText = toFaNum(p1Score);
+                } else {
+                    p2Score += 5;
+                    document.getElementById('p2-score').innerText = toFaNum(p2Score);
+                }
+
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }, 1000);
+            } else {
+                btnElement.style.backgroundColor = '#e63946'; 
+                btnElement.disabled = true;
+            }
+        }
+
+        function endGame() {
+            document.getElementById('game-screen').classList.remove('active');
+            document.getElementById('end-screen').classList.add('active');
+
+            let winnerMsg = "";
+            if (p1Score > p2Score) winnerMsg = `برنده: ${p1Name} 🏆`;
+            else if (p2Score > p1Score) winnerMsg = `برنده: ${p2Name} 🏆`;
+            else winnerMsg = "مساوی شدید! 🤝";
+
+            document.getElementById('winner-text').innerText = winnerMsg;
+            document.getElementById('final-p1-score').innerText = `امتیاز ${p1Name} : ${toFaNum(p1Score)}`;
+            document.getElementById('final-p2-score').innerText = `امتیاز ${p2Name} : ${toFaNum(p2Score)}`;
+        }
+    </script>
+</body>
+</html>
